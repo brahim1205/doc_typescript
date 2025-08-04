@@ -1,0 +1,139 @@
+**Explication détaillée des concepts TypeScript par table, avec exemples**
+
+---
+
+### 📂 Table 1 : Classes, Interfaces et Concepts Avancés
+
+\[...Table 1 inchangée...]
+
+---
+
+### 📂 Table 2 : Syntaxe et Fonctionnalités Clés
+
+1. **Spread operator**
+   Permet de copier, cloner ou fusionner des objets/tableaux.
+
+```ts
+const a = { nom: "Alice" };
+const b = { ...a, age: 25 }; // { nom: "Alice", age: 25 }
+```
+
+2. **Type primitif vs référence**
+
+* Primitif : `string`, `number`, `boolean` — valeurs copiées par valeur.
+* Référence : `object`, `array` — copiées par référence.
+
+```ts
+let x = 10; let y = x; y++; // x reste 10
+let obj1 = { val: 1 }; let obj2 = obj1; obj2.val++; // obj1.val = 2
+```
+
+3. **Index signature (index properties)**
+   Permet de définir des objets avec des clés dynamiques.
+
+```ts
+interface Dictionnaire {
+  [cle: string]: string;
+}
+const trad: Dictionnaire = { bonjour: "hello", auRevoir: "bye" };
+```
+
+4. **Let - var - const**
+
+* `let` : block scope
+* `const` : valeur constante
+* `var` : function scope (à éviter)
+
+```ts
+const PI = 3.14;
+let compteur = 0;
+```
+
+5. **Copier un objet de type référence**
+   Utilisation du spread pour éviter la mutation de l'objet original.
+
+```ts
+const original = { nom: "Bob" };
+const copie = { ...original };
+copie.nom = "Alice"; // original reste inchangé
+```
+
+6. **Nullish coalescing (`??`)**
+   Retourne une valeur par défaut si `null` ou `undefined`.
+
+```ts
+let nom = undefined;
+let affichage = nom ?? "Inconnu"; // "Inconnu"
+```
+
+7. **Nombre de paramètres variable**
+   Avec `...args` pour accepter un nombre illimité de paramètres.
+
+```ts
+function addition(...nombres: number[]): number {
+  return nombres.reduce((a, b) => a + b, 0);
+}
+```
+
+8. **Destructuration**
+   Extraction de propriétés depuis des objets/tableaux.
+
+```ts
+const user = { nom: "Jean", age: 30 };
+const { nom, age } = user;
+```
+
+```ts
+const [a, b] = [1, 2];
+```
+
+9. **Les décorateurs**
+   Fonctions qui modifient le comportement d'une classe ou propriété.
+
+```ts
+function Logger(target: any) {
+  console.log("Classe décorée :", target);
+}
+@Logger
+class Test {}
+```
+
+10. **Map**
+    Structure de données clé/valeur.
+
+```ts
+const map = new Map<string, number>();
+map.set("a", 1);
+map.set("b", 2);
+```
+
+11. **Ajout de décorateurs de propriété / classe**
+
+```ts
+function ReadOnly(target: any, propertyKey: string) {
+  Object.defineProperty(target, propertyKey, { writable: false });
+}
+class Livre {
+  @ReadOnly
+  titre = "TS";
+}
+```
+
+12. **TSConfig (Include, File, RootDir, etc.)**
+    Fichier de configuration `tsconfig.json` pour compiler le projet.
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "module": "commonjs",
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}
+```
+
+Souhaites-tu maintenant que je passe à la **Table 3** (fonctions et typage) ?

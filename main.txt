@@ -1,0 +1,97 @@
+**Explication détaillée des concepts TypeScript par table**
+
+---
+
+### 📂 Table 1 : Classes, Interfaces et Concepts Avancés
+
+1. **Constructor, méthode, this** : Le constructeur initialise une classe. Le mot-clé `this` fait référence à l'instance en cours.
+2. **Constructeur privé** : Empêche l'instanciation depuis l'extérieur (ex : Singleton).
+3. **Private, public** : Contrôle d'accès. `private` limite l'accès aux membres internes.
+4. **Interface et classe concrète** : Une interface définit un contrat. La classe concrète l'implémente.
+5. **Initialisation courte dans le constructeur** : Crée et assigne directement les propriétés via les paramètres du constructeur.
+6. **Classe générique** : Permet d'utiliser des types variables dans une classe.
+7. **Fill** : `Array.fill()` remplit un tableau avec une valeur.
+8. **Interface et classe abstraite** : `interface` = contrat sans logique. `abstract class` = partiellement implémentée.
+9. **Decorator factory** : Une fonction qui retourne un décorateur personnalisé.
+10. **Attribut en lecture seule** : `readonly` empêche la modification après initialisation.
+11. **Chainage optionnel** : `obj?.prop` évite les erreurs si `obj` est `null` ou `undefined`.
+12. **Override** : Redéfinit une méthode héritée.
+13. **Héritage entre interfaces** : `interface B extends A {}` pour hériter.
+14. **Getters et setters** : Encapsulent l'accès aux propriétés.
+15. **Interface comme type de fonction** : Écrire la signature d'une fonction via interface.
+16. **Fonction générique** : Fonction flexible acceptant différents types.
+17. **Keyof** : Récupère les noms de propriétés d'un objet sous forme de type.
+18. **Attributs et méthodes optionnels** : Ajoutés avec `?` pour indiquer qu'ils ne sont pas requis.
+19. **Tuple** : Tableau typé et de taille fixe : `[string, number]`
+20. **Literal** : Type littéral spécifique, ex: `'left' | 'right'`
+
+---
+
+### 📂 Table 2 : Syntaxe et Fonctionnalités Clés
+
+1. **Spread operator** : Copie ou fusionne des objets/tableaux : `{ ...a, ...b }`
+2. **Type primitif vs référence** : Primitif = valeur (string, number). Référence = objet, array.
+3. **Index signature** : Clés dynamiques dans une interface : `[key: string]: string`
+4. **Let - var - const** : `let` & `const` modernes. `var` obsolète (portée faible).
+5. **Copier un obj de référence** : Important pour éviter les effets de bord (shallow/deep copy).
+6. **Nullish coalescing** : `a ?? b` retourne `b` si `a` est `null` ou `undefined`.
+7. **Nbre params variable** : `function(...args)` permet de passer un nombre illimité d'arguments.
+8. **Destructuration** : Extraction de valeurs d'un objet/tableau : `const {name} = obj`
+9. **Les décorateurs** : Ajout de comportement à une classe/méthode via `@decorator`.
+10. **Map** : Structure de données pour clé/valeur.
+11. **Ajout de décorateurs de propriété/classe** : Utilisé avec `@` syntaxe.
+12. **TSConfig (Include, File...)** : Fichier de config pour compiler TS vers JS.
+
+---
+
+### 📂 Table 3 : Fonctions et Typage
+
+1. **Type FUNCTION** : Permet de typer les fonctions.
+2. **Surcharge de méthodes** : Plusieurs signatures pour une même fonction.
+3. **Types de base** : `Boolean`, `String`, `Enum`, etc.
+4. **Type union** : `string | number`
+5. **Type never** : Fonction qui ne retourne jamais (`throw`, boucle infinie).
+6. **Fonction générique** : `function <T>(arg: T): T {}`
+7. **Type object** : Objet avec propriétés typées.
+8. **Alias de type** : `type User = { id: number }`
+9. **Type anonyme** : Défini inline sans nom.
+10. **Type de retour de fonction** : `(): string`
+11. **Find** : Retourne le premier élément qui satisfait une condition.
+12. **Array, void, undefined** : Typage spécifique pour tableau ou absence de valeur.
+13. **Fn avec ou sans retour** : `void` ou `T`
+
+---
+
+### 📂 Table 4 : Méthodes de Tableaux
+
+* **forEach** : Itère sans retourner.
+* **map** : Transforme un tableau.
+* **filter** : Filtre les éléments.
+* **reduce/reduceRight** : Accumule une valeur.
+* **every / some** : Teste si tous/quelques éléments satisfont un test.
+* **find** : Premier élément trouvé.
+* **slice/splice** : Extraire ou modifier.
+* **push/pop/shift/unshift** : Ajouter/enlever à/de la fin/début.
+* **concat** : Fusionne des tableaux.
+* **join** : Crée une chaîne.
+
+---
+
+### 📂 Table 5 : Types, Générique, Avancés
+
+1. **Interface et type** : Deux façons de décrire la structure des données.
+2. **Intersection de types** : Combine plusieurs types : `T1 & T2`
+3. **Paramètre par défaut** : `function(x = 10)`
+4. **Héritage** : `extends` pour interface/classe.
+5. **Type union** : `string | number`
+6. **Propriété de discrimination** : Clé pour distinguer un type union.
+7. **Attributs et méthodes de classe** : Définition des membres d'une classe.
+8. **Paramètres callback** : Fonctions passées en paramètres.
+9. **Fonction générique** : Avec type flexible `function<T>()`
+10. **Décorateurs de propriété** : `@decorator` appliqué à un attribut.
+11. **Type `unknown`** : Type sûr mais non connu à l'avance.
+12. **Tableau en lecture seule** : `readonly number[]`
+13. **Type Object** : Tout objet JS.
+14. **Arrow function** : `() => {}` syntaxe courte.
+15. **Attribut en lecture seule** : `readonly` = immuable.
+16. **Typeof / in / instanceof** : Utilisés pour tester dynamiquement un type dans un union type.
